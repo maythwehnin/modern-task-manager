@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Task Manager Dashboard</title>
+    <!-- Google Fonts & FontAwesome Icons for Dashboard UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="logo-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h2>Taskify<span>.</span></h2>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <button class="menu-item active" data-filter="all">
+                    <i class="fa-solid fa-grid-2"></i> <span>All Tasks</span>
+                </button>
+                <button class="menu-item" data-filter="today">
+                    <i class="fa-solid fa-calendar-day"></i> <span>Today</span>
+                </button>
+                <button class="menu-item" data-filter="upcoming">
+                    <i class="fa-solid fa-calendar-days"></i> <span>Upcoming</span>
+                </button>
+                <button class="menu-item" data-filter="completed">
+                    <i class="fa-solid fa-circle-check"></i> <span>Completed</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="theme-btn">
+                    <i class="fa-solid fa-moon"></i> <span>Dark Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search tasks...">
+                </div>
+                <div class="profile-area">
+                    
+                    <div class="profile-area">
+    <!-- Notification Icon with Dropdown -->
+    <div class="dropdown-wrapper">
+        <button class="notification-btn" id="noti-btn">
+            <i class="fa-regular fa-bell"></i>
+            <span class="noti-badge" id="noti-badge" style="display: none;"></span>
+        </button>
+        <div class="dropdown-menu noti-dropdown" id="noti-dropdown">
+            <div class="dropdown-header">Notifications</div>
+            <div class="dropdown-body" id="noti-list">
+                <!-- Notifications will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Icon with Dropdown -->
+    <div class="dropdown-wrapper">
+        <div class="avatar" id="profile-btn" style="cursor: pointer;">JM</div>
+        <div class="dropdown-menu profile-dropdown" id="profile-dropdown">
+            <div class="dropdown-header" id="profile-user-name">John Mason</div>
+            <div class="dropdown-body">
+                <button class="dropdown-item" id="edit-name-btn">
+                    <i class="fa-regular fa-user"></i> Change Name
+                </button>
+                <button class="dropdown-item reset-btn" id="reset-app-btn">
+                    <i class="fa-solid fa-arrow-rotate-left"></i> Reset App Data
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+                </div>
+            </header>
+
+            <!-- Dashboard Insights (Analytics Section) -->
+            <section class="dashboard-insights">
+                <div class="stat-card total-tasks">
+                    <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Tasks</span>
+                        <h3 id="total-count">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card completed-tasks">
+                    <div class="stat-icon"><i class="fa-solid fa-check-double"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-label">Completed</span>
+                        <h3 id="completed-count">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card progress-card">
+                    <div class="progress-info">
+                        <span class="stat-label">Task Productivity</span>
+                        <h3 id="progress-percentage">0%</h3>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Workspace -->
+            <section class="workspace">
+                <div class="workspace-header">
+                    <h2 id="current-view-title">All Tasks</h2>
+                    <button id="open-modal-btn" class="btn-primary">
+                        <i class="fa-solid fa-plus"></i> Add New Task
+                    </button>
+                </div>
+
+                <!-- Empty State UI (Will be hidden when tasks exist) -->
+                <div id="empty-state" class="empty-state">
+                    <i class="fa-regular fa-folder-open"></i>
+                    <p>No tasks found. Click "Add New Task" to start organizing your day!</p>
+                </div>
+
+                <!-- Active Tasks Container -->
+                <div class="tasks-grid" id="tasks-container">
+                    <!-- Tasks cards will be injected dynamically via JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Task Modal Window (Popup Form) -->
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Create New Task</h3>
+                <button id="close-modal-btn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="task-form" autocomplete="off">
+                <div class="form-group">
+                    <label for="task-title">Task Title</label>
+                    <input type="text" id="task-title" placeholder="e.g., UI Design Review" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="task-desc">Description</label>
+                    <textarea id="task-desc" rows="3" placeholder="Add some details about this task..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-date">Due Date</label>
+                        <input type="date" id="task-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-modal-btn" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
